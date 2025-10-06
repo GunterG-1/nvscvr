@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página 1</title>
+    <link rel="stylesheet" href="css/color.css">
+</head>
+<body class="pagina1 pagina1-bg">
+    <div class="contenedor">
+        <div class="cuadro-imagen">
+            <img src="ruta/a/tu/imagen1.jpg" alt="Auto interior roto" style="width:200px;">
+        </div>
+        <div class="cuadro-descripcion">
+            <h2>Accidente</h2>
+            <p>Un interior de auto con el parabrisas roto, transmitiendo una sensación de impacto y caos.</p>
+        </div>
+        <div class="canciones-contenedor">
+            <div class="cancion-card">
+                <span class="cancion-nombre">Canción 1</span>
+                <button class="play-btn" onclick="togglePlay(this, 'audio1')">▶</button>
+                <audio id="audio1" src="canciones/videoplayback (1).m4a"></audio>
+                <input type="range" class="barra-duracion" id="barra1" value="1" min="-1" max="100" step="1">
+            </div>
+            <div class="cancion-card">
+                <span class="cancion-nombre">Canción 2</span>
+                <button class="play-btn" onclick="togglePlay(this, 'audio2')">▶</button>
+                <audio id="audio2" src="ruta/a/tu/cancion2.mp3"></audio>
+                <input type="range" class="barra-duracion" id="barra2" value="0" min="-1" max="100" step="1">
+            </div>
+            <div class="cancion-card">
+                <span class="cancion-nombre">Canción 3</span>
+                <button class="play-btn" onclick="togglePlay(this, 'audio3')">▶</button>
+                <audio id="audio3" src="ruta/a/tu/cancion3.mp3"></audio>
+                <input type="range" class="barra-duracion" id="barra3" value="0" min="0" max="100" step="1">
+            </div>
+        </div>
+    </div>
+    <script>
+        function togglePlay(btn, id) {
+            const audio = document.getElementById(id);
+            // Pausa todos los audios y cambia todos los botones a ▶
+            document.querySelectorAll('audio').forEach(a => {
+                if (a !== audio) a.pause();
+            });
+            document.querySelectorAll('.play-btn').forEach(b => {
+                if (b !== btn) b.textContent = '▶';
+            });
+            // Play/Pause actual
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸';
+            } else {
+                audio.pause();
+                btn.textContent = '▶';
+            }
+            // Cuando termine, vuelve el botón a ▶
+            audio.onended = () => { btn.textContent = '▶'; };
+        }
+
+        // Actualiza la barra de duración
+        document.querySelectorAll('.cancion-card').forEach((card, idx) => {
+            const audio = card.querySelector('audio');
+            const barra = card.querySelector('.barra-duracion');
+            audio.addEventListener('timeupdate', () => {
+                if (audio.duration) {
+                    barra.value = (audio.currentTime / audio.duration) * 100;
+                }
+            });
+            barra.addEventListener('input', () => {
+                if (audio.duration) {
+                    audio.currentTime = (barra.value / 100) * audio.duration;
+                }
+            });
+            // Reinicia barra al terminar
+            audio.addEventListener('ended', () => {
+                barra.value = 0;
+            });
+        });
+    </script>
+</body>
+</html>
